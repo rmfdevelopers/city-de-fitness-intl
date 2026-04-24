@@ -2,23 +2,23 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { 
-  Dumbbell, 
-  Activity, 
-  Users, 
-  Target, 
-  Shield, 
-  Zap, 
-  Award, 
-  CheckCheck, 
-  ArrowRight, 
-  Loader2, 
-  ImageOff, 
-  Menu, 
-  X, 
-  Instagram, 
-  Mail, 
-  MapPin, 
+import {
+  Dumbbell,
+  Activity,
+  Users,
+  Target,
+  Shield,
+  Zap,
+  Award,
+  CheckCheck,
+  ArrowRight,
+  Loader2,
+  ImageOff,
+  Menu,
+  X,
+  Instagram,
+  Mail,
+  MapPin,
   Phone,
   Clock,
   HeartPulse
@@ -81,8 +81,8 @@ const testimonials = [
 ];
 
 // Hooks
-const useScrollReveal = (threshold = 0.15) => {
-  const ref = useRef<HTMLElement>(null);
+const useScrollReveal = <T extends HTMLElement>(threshold = 0.15) => {
+  const ref = useRef<T>(null);
   const [isVisible, setIsVisible] = useState(false);
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -105,12 +105,12 @@ function SafeImage({ src, alt, fill, width, height, className, priority }: any) 
     );
   }
   return (
-    <Image 
-      src={src} alt={alt} fill={fill} 
-      width={!fill ? (width ?? 800) : undefined} 
-      height={!fill ? (height ?? 600) : undefined} 
-      className={className} priority={priority} 
-      onError={() => setError(true)} 
+    <Image
+      src={src} alt={alt} fill={fill}
+      width={!fill ? (width ?? 800) : undefined}
+      height={!fill ? (height ?? 600) : undefined}
+      className={className} priority={priority}
+      onError={() => setError(true)}
     />
   );
 }
@@ -126,29 +126,31 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-secondary/95 backdrop-blur-md py-3 shadow-2xl border-b border-primary/20' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <a href="#home" className="text-2xl font-heading font-black tracking-tighter flex items-center gap-2">
-          <span className="bg-primary text-white px-2 py-0.5 sharp-edge">CITY DE</span>
-          <span className="text-white hidden sm:inline">FITNESS</span>
-        </a>
-
-        <div className="hidden md:flex items-center gap-8">
-          {['SERVICES', 'TRAINERS', 'STORY', 'JOIN'].map((link) => (
-            <a key={link} href={`#${link.toLowerCase()}`} className="text-xs font-bold tracking-[0.2em] hover:text-primary transition-colors">{link}</a>
-          ))}
-          <a href="#contact" className="bg-primary text-white px-6 py-2.5 font-bold text-xs tracking-widest sharp-edge hover:bg-white hover:text-primary transition-all">
-            GET STARTED
+    <>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-secondary/95 backdrop-blur-md py-3 shadow-2xl border-b border-primary/20' : 'bg-transparent py-6'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <a href="#home" className="text-2xl font-heading font-black tracking-tighter flex items-center gap-2">
+            <span className="bg-primary text-white px-2 py-0.5 sharp-edge">CITY DE</span>
+            <span className="text-white hidden sm:inline">FITNESS</span>
           </a>
+
+          <div className="hidden md:flex items-center gap-8">
+            {['SERVICES', 'TRAINERS', 'STORY', 'JOIN'].map((link) => (
+              <a key={link} href={`#${link.toLowerCase()}`} className="text-xs font-bold tracking-[0.2em] hover:text-primary transition-colors">{link}</a>
+            ))}
+            <a href="#contact" className="bg-primary text-white px-6 py-2.5 font-bold text-xs tracking-widest sharp-edge hover:bg-white hover:text-primary transition-all">
+              GET STARTED
+            </a>
+          </div>
+
+          <button className="md:hidden text-white" onClick={() => setMobileOpen(true)}>
+            <Menu size={28} />
+          </button>
         </div>
+      </nav>
 
-        <button className="md:hidden text-white" onClick={() => setMobileOpen(true)}>
-          <Menu size={28} />
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <div className={`fixed inset-0 bg-secondary z-[60] transition-transform duration-500 flex flex-col p-8 ${mobileOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      {/* Mobile Menu - Moved outside of nav for better stacking context */}
+      <div className={`fixed inset-0 bg-secondary z-[100] transition-transform duration-500 flex flex-col p-8 ${mobileOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <button className="self-end text-white mb-12" onClick={() => setMobileOpen(false)}>
           <X size={32} />
         </button>
@@ -161,7 +163,7 @@ const Navbar = () => {
           </a>
         </div>
       </div>
-    </nav>
+    </>
   );
 };
 
@@ -191,28 +193,28 @@ const ContactForm = () => {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input 
-          type="text" placeholder="FULL NAME" required 
+        <input
+          type="text" placeholder="FULL NAME" required
           className="bg-white/5 border border-white/10 sharp-edge px-5 py-4 text-sm outline-none focus:border-primary transition-colors w-full"
-          value={form.name} onChange={e => setForm({...form, name: e.target.value})}
+          value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
         />
-        <input 
-          type="email" placeholder="EMAIL ADDRESS" required 
+        <input
+          type="email" placeholder="EMAIL ADDRESS" required
           className="bg-white/5 border border-white/10 sharp-edge px-5 py-4 text-sm outline-none focus:border-primary transition-colors w-full"
-          value={form.email} onChange={e => setForm({...form, email: e.target.value})}
+          value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
         />
       </div>
-      <input 
-        type="tel" placeholder="PHONE NUMBER (OPTIONAL)" 
+      <input
+        type="tel" placeholder="PHONE NUMBER (OPTIONAL)"
         className="bg-white/5 border border-white/10 sharp-edge px-5 py-4 text-sm outline-none focus:border-primary transition-colors w-full"
-        value={form.phone} onChange={e => setForm({...form, phone: e.target.value})}
+        value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })}
       />
-      <textarea 
-        rows={4} placeholder="HOW CAN WE HELP YOU?" required 
+      <textarea
+        rows={4} placeholder="HOW CAN WE HELP YOU?" required
         className="bg-white/5 border border-white/10 sharp-edge px-5 py-4 text-sm outline-none focus:border-primary transition-colors w-full resize-none"
-        value={form.message} onChange={e => setForm({...form, message: e.target.value})}
+        value={form.message} onChange={e => setForm({ ...form, message: e.target.value })}
       />
-      <button 
+      <button
         type="submit" disabled={loading}
         className="w-full bg-primary text-white py-5 sharp-edge font-bold tracking-widest hover:brightness-110 transition-all flex justify-center items-center gap-3"
       >
@@ -223,12 +225,12 @@ const ContactForm = () => {
 };
 
 export default function Page() {
-  const heroReveal = useScrollReveal();
-  const productsReveal = useScrollReveal();
-  const teamReveal = useScrollReveal();
-  const aboutReveal = useScrollReveal();
-  const testimonialsReveal = useScrollReveal();
-  const contactReveal = useScrollReveal();
+  const heroReveal = useScrollReveal<HTMLDivElement>();
+  const productsReveal = useScrollReveal<HTMLDivElement>();
+  const teamReveal = useScrollReveal<HTMLDivElement>();
+  const aboutReveal = useScrollReveal<HTMLDivElement>();
+  const testimonialsReveal = useScrollReveal<HTMLDivElement>();
+  const contactReveal = useScrollReveal<HTMLElement>();
 
   return (
     <main className="relative overflow-hidden">
@@ -241,15 +243,15 @@ export default function Page() {
           <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/70 to-transparent" />
           <div className="absolute inset-0 bg-secondary/30 mix-blend-multiply" />
         </div>
-        
+
         <div className={`relative z-10 max-w-7xl mx-auto w-full transition-all duration-1000 ${heroReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} ref={heroReveal.ref}>
           <div className="max-w-4xl">
             <span className="text-primary font-bold tracking-[0.4em] text-sm mb-4 block">STRENGTH MEETS PRECISION</span>
             <h1 className="text-[12vw] md:text-[8rem] font-black leading-[0.85] tracking-tighter mb-8 italic">
-              REDEFINE<br/>YOUR LIMITS
+              REDEFINE<br />YOUR LIMITS
             </h1>
             <p className="text-white/60 text-lg md:text-2xl max-w-2xl leading-relaxed mb-10 font-medium">
-              Experience precision coaching and elite strength training at Uyo&apos;s premier wellness center. 500+ Posts | 10k+ Followers | 8+ Years Active.
+              Experience precision coaching and elite strength training at Uyo&apos;s premier wellness center.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a href="#contact" className="bg-primary text-white px-10 py-5 font-black text-xl tracking-widest sharp-edge hover:scale-105 transition-all shadow-[8px_8px_0px_#f5f5f520]">
@@ -261,9 +263,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-        
-        {/* Angled split element */}
-        <div className="absolute bottom-0 right-0 w-full h-[15vh] bg-secondary clip-hero z-20" />
+
       </section>
 
       {/* PRODUCTS SECTION (P-ASYMMETRIC) */}
@@ -291,8 +291,8 @@ export default function Page() {
 
             <div className="md:col-span-5 flex flex-col gap-6">
               {products.slice(1, 3).map((p, i) => (
-                <div key={i} className={`relative flex-1 group overflow-hidden border border-white/10 transition-all duration-700 ${isVisible(productsReveal.isVisible, 200 + i*100)}`}>
-                  <SafeImage src={IMAGES.products[i+1]} alt={p.name} fill className="object-cover opacity-40 group-hover:scale-110 transition-transform duration-700" />
+                <div key={i} className={`relative flex-1 group overflow-hidden border border-white/10 transition-all duration-700 ${isVisible(productsReveal.isVisible, 200 + i * 100)}`}>
+                  <SafeImage src={IMAGES.products[i + 1]} alt={p.name} fill className="object-cover opacity-40 group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-secondary/60 group-hover:bg-secondary/40 transition-colors" />
                   <div className="relative p-8 h-full flex flex-col justify-end">
                     <h3 className="text-2xl font-bold mb-2">{p.name}</h3>
@@ -315,7 +315,7 @@ export default function Page() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {team.map((m, i) => (
-              <div key={i} 
+              <div key={i}
                 style={{ transitionDelay: `${i * 120}ms` }}
                 className={`group p-10 bg-white/5 border-l-4 border-primary sharp-edge hover:bg-white/10 transition-all duration-500 ${teamReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
               >
@@ -339,7 +339,7 @@ export default function Page() {
       <section id="story" className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center" ref={aboutReveal.ref}>
           {stats.map((s, i) => (
-            <div key={i} 
+            <div key={i}
               style={{ transitionDelay: `${i * 150}ms` }}
               className={`transition-all duration-1000 ${aboutReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <p className="text-5xl md:text-7xl font-black text-white tracking-tighter">{s.number}</p>
@@ -365,7 +365,7 @@ export default function Page() {
           <h2 className="text-5xl md:text-7xl font-black text-center mb-20 italic">ACADEMY VOICES</h2>
           <div className="space-y-8">
             {testimonials.map((t, i) => (
-              <div key={i} 
+              <div key={i}
                 style={{ transitionDelay: `${i * 80}ms` }}
                 className={`relative p-12 bg-white/5 border border-white/10 sharp-edge transition-all duration-700 ${testimonialsReveal.isVisible ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'}`}
               >
@@ -391,7 +391,7 @@ export default function Page() {
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
           <div>
             <h2 className="text-[10vw] md:text-[7vw] font-black text-secondary leading-[0.8] mb-12 italic">
-              SEND A<br/>MESSAGE
+              SEND A<br />MESSAGE
             </h2>
             <div className="space-y-8 border-l-8 border-secondary/20 pl-8">
               <div className="flex items-start gap-4">
